@@ -1,0 +1,908 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifXeTeX
+  \makeatletter
+  \providecommand{\pdfmajorversion}{1}
+  \providecommand{\pdfminorversion}{7}
+  \providecommand{\Hy@pdfmajorversion}{1}
+  \providecommand{\Hy@pdfminorversion}{7}
+  \makeatother
+  \PassOptionsToPackage{xetex}{hyperref}
+\else
+  \pdfoutput=1
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=30mm,top=28mm,bottom=29mm]{geometry}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,66,100}
+\usepackage[unicode,colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\hypersetup{
+  pdftitle={Line bundles on isotrivial smoothings of projective normal crossing varieties},
+  pdfauthor={Raditya Muhyidin Wijaya},
+  pdfsubject={Extension of line bundles and projectivity in semistable degenerations}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ddbar}{\partial\bar\partial}
+\newcommand{\bdel}{\bar\partial}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\alt}{\mathrm{alt}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\ZZ}{\underline{\Z}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setcounter{tocdepth}{2}
+\raggedbottom
+\title{\vspace{-1.5em}\Large\bfseries
+Line bundles on isotrivial smoothings\\[2pt]
+of projective normal crossing varieties}
+\author{Raditya Muhyidin Wijaya\\[3pt]
+  \small Independent Researcher\\
+  \small\href{https://orcid.org/0009-0000-7625-6596}{ORCID 0009-0000-7625-6596}}
+\date{\small 30 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a proper semistable degeneration over a disc have smooth total space
+and projective normal crossing central fiber, possibly with
+self-intersections. Suppose that all sufficiently near nonzero fibers
+are biholomorphic to a single complex manifold. We prove that, on a
+smaller disc, every line bundle on the central fiber extends
+holomorphically to the total space. In particular the common smooth
+fiber is projective and hence K\"ahler. The key step is to express the
+obstruction to extending a Chern class in a holomorphic frame obtained
+from integral cohomology. On the punctured disc the resulting coordinates
+take only countably many values. We also construct the positive metric
+directly, including in tangent directions that mix distinct branches.
+\end{abstract}
+
+\section{The question and the result}
+
+A polarization of a singular fiber gives two different extension problems.
+Its Chern class must remain the class of a holomorphic bundle, and a
+metric on that bundle must remain positive on the nearby fibers. We
+separate these problems for the fixed-manifold reading of a question
+of Basics on MathOverflow \cite{MO}.
+
+Let $\Delta$ be a disc about $0$ with coordinate $t$. Let
+$\pi\colon\XX\to\Delta$ be a proper flat holomorphic surjection from a
+smooth complex manifold of dimension $n+1$, submersive off
+$D=X_0$, where $X_a=\pi^{-1}(a)$. Assume that at every point of $D$
+there are centered holomorphic coordinates in which
+\begin{equation}\label{eq:prod}
+ t\circ\pi=z_1\cdots z_r,\qquad 1\le r\le n+1.
+\end{equation}
+Thus $D$ is reduced. No global numbering of the branches is imposed.
+Write $\Delta_\epsilon=\{|t|<\epsilon\}$,
+$\Delta_\epsilon^*=\Delta_\epsilon\setminus\{0\}$ and
+$\XX_\epsilon=\pi^{-1}(\Delta_\epsilon)$, always taking discs inside
+$\Delta$. We use analytic sheaf cohomology. By projectivity of $D$ we
+mean a closed holomorphic embedding of the whole space
+$j\colon D\hookrightarrow\PP^N$.
+
+\begin{theorem}\label{thm:main}
+Suppose $D$ is projective and there are a complex manifold $M$ and a
+number $\eta>0$ such that
+\[
+   \text{for every }a\in\Delta_\eta^*
+   \text{ there exists a biholomorphism }e_a\colon M\longrightarrow X_a.
+\]
+For some $\epsilon>0$ the restriction
+$\Pic(\XX_\epsilon)\to\Pic(D)$ is surjective. After a possible further
+shrinking, an extension of $j^*\OO_{\PP^N}(1)$ has a smooth Hermitian
+metric with strictly positive curvature on all nonzero vertical tangent
+vectors. In particular $M$ is projective and admits a K\"ahler form.
+\end{theorem}
+
+The manifold $M$ is compact by properness. We assume no regularity in
+$a$ of the choices $e_a$. The family need not be given with a marking,
+and the total space need not be assumed K\"ahler. The quantifier on $M$
+is essential to the argument. A conclusion about arbitrary varying
+biholomorphism types would address a broader reading of the question.
+
+\subsection*{Relation to earlier work}
+Kodaira and Spencer's stability theorem \cite{KS} begins with a smooth
+K\"ahler fiber. The existence of smoothings of a prescribed crossing
+space, studied for example by Friedman \cite{Fr}, Kawamata and Namikawa
+\cite{KN} and Felten, Filip and Ruddat \cite{FFR}, is a different issue
+from positivity in a given family. For the latter issue the distinction
+between the central space and the individual components matters.
+Hashimoto and Sano \cite[Remark 2.3 and Proposition 3.18]{HS} explain
+the compatibility required of polarizations and prove nonprojectivity
+of the central unions in their examples.
+
+Two closer comparisons help locate the obstruction. Koll\'ar
+\cite[Theorem 1]{Kol} proves projectivity over a smaller punctured disc
+when the central fiber is projective, the other fibers have rational
+singularities and the morphism is bimeromorphic to a projective one.
+We do not assume the last condition. Rao and Tsai
+\cite[Proposition 4.13]{RT} use countability, a holomorphic obstruction
+section and the exponential sequence to obtain a line bundle from bundles
+given on uncountably many members of a smooth family with constant
+$h^{0,1}$. Here we start with one prescribed bundle on a possibly singular
+fiber. We shall prove constancy of the \emph{coordinates} of its
+obstruction using the same complex manifold as target for all the
+cohomology comparisons. Vanishing at the one central point then suffices.
+
+\section{Cohomology of the crossing space}
+
+For any complex space $Y$ let $\underline A_Y$ denote the constant
+sheaf with group $A$. We omit the underline and subscript in cohomology
+groups. We need the natural surjection
+\begin{equation}\label{eq:central}
+ H^q(D,\C)\longrightarrow H^q(D,\OO_D)
+\end{equation}
+and a supply of integral classes. The surjection is classical in the
+theory of Du Bois singularities \cite[4.5--4.7]{DB}. We give a direct
+argument so that the comparison map and the treatment of branch
+permutations are explicit.
+
+\subsection{Ordered branches and the two resolutions}
+
+Let $\nu\colon\widetilde D\to D$ be the normalization. Locally in
+\eqref{eq:prod} it is the disjoint union of the inclusions of
+$H_i=\{z_i=0\}$ for $1\le i\le r$. Indeed, the local reduced ring embeds
+in the product of the coordinate hyperplane rings. That product is a
+finite module over the ring, has the same total ring of fractions and
+is integrally closed there, since each factor is regular. These local
+descriptions glue by uniqueness of normalization.
+
+For $p\ge0$ let $B_p$ be the $(p+1)$-fold fiber product of $\widetilde
+D$ over $D$. On the chart it is the disjoint union, over all words
+$(i_0,\ldots,i_p)$, of the spaces
+$H_{i_0}\cap\cdots\cap H_{i_p}$. This is an equality of analytic spaces,
+since the defining ideals in the fiber product add. A diagonal
+identifying two entries is a union of whole local summands, hence open
+and closed. Its complement, and therefore the locus $D_p$ of words with
+all entries distinct, is also open and closed. Both maps
+$B_p\to D$ and $\nu_p\colon D_p\to D$ are finite. In particular these
+are smooth compact spaces, with $D_p$ empty for $p>n$. A word records
+points of the normalization over a point, even when two of those points
+belong to the same global component. Deleting the $i$th entry gives a
+holomorphic face map $d_i$, and repeating entries gives degeneracies on
+$B_\bullet$.
+
+Each local summand is a smooth closed subspace of the chart in $D$.
+Its composite with $j$ is locally an embedding, so the pullback of the
+Fubini--Study form makes each $B_p$ and $D_p$ K\"ahler. This uses local
+immersivity only. Equivalently, the spaces are projective by finiteness
+over $D$ or by the positive pullback line bundle.
+
+For $\FF$ equal to a constant sheaf or the structure sheaf, put
+$C^p(\FF)=(\nu_{p*}\FF_{D_p})_{\alt}$, where we retain precisely the sections $u$ satisfying
+$\sigma^*u=\operatorname{sgn}(\sigma)u$. The differential
+$\delta=\sum_{i=0}^{p+1}(-1)^i d_i^*$ preserves this rule. An adjacent
+transposition interchanges the two omitted-entry terms with opposite
+signs and changes the signs of all remaining terms. Deleting two entries
+in the two orders proves $\delta^2=0$.
+
+\begin{lemma}\label{lem:resolution}
+For $\FF=\underline A$ or $\OO$ the sequence
+\begin{equation}\label{eq:res}
+ 0\longrightarrow\FF_D\longrightarrow C^0(\FF)
+ \xrightarrow{\delta} C^1(\FF)\xrightarrow{\delta}\cdots
+ \xrightarrow{\delta} C^n(\FF)\longrightarrow0
+\end{equation}
+is exact. Moreover $H^q(D,\Z)$ is finitely generated and
+$H^q(D,\Z)\otimes_{\Z}\C\to H^q(D,\C)$ is an isomorphism.
+\end{lemma}
+
+\begin{proof}
+At a point with branch set $S$, the complex for constants is the
+augmented oriented cochain complex of the simplex on $S$. Choose
+$b\in S$ and set
+\[
+  (hu)(i_0,\ldots,i_{p-1})=u(b,i_0,\ldots,i_{p-1}),
+\]
+interpreting a repeated entry as zero and $hu=u(b)$ in degree zero.
+The first term of $h\delta u$ is $u$ and each other term cancels the
+corresponding term of $\delta hu$. This works also for the augmentation
+and uses no division.
+
+For functions use the quotient
+$\C\{z_1,\ldots,z_{n+1}\}/(z_1\cdots z_r)$. Represent a germ by the
+unique series with all monomials divisible by $z_1\cdots z_r$ removed.
+For a multi-index $m$ put $S_m=\{i\le r:m_i=0\}$. A coefficient of
+$z^m$ survives on precisely the intersections indexed by subsets of
+$S_m$. When $S_m$ is empty there is no term even in the augmentation.
+Otherwise the coefficient complex is the preceding simplex on $S_m$.
+Use the first vertex of $S_m$ in a fixed local order for the contraction.
+There are only finitely many patterns $S_m$. After choosing a common
+smaller polydisc of absolute convergence, each subseries still converges
+there, and a series on a coordinate plane lifts by ignoring the missing
+coordinates. Thus the contractions give actual analytic germs. Exactness
+is stalkwise and does not require that the choices of vertices glue.
+
+For the integral finiteness assertion use the full nerve $B_\bullet$,
+with all words allowed and no sign projection. Its augmented complex of
+constant sheaves is again exact by prepending a fixed vertex, this time
+allowing repetitions. Write $b_p\colon B_p\to D$. Locally $b_p$ is a
+finite disjoint union of closed inclusions. Thus $b_{p*}$ is exact, and
+its cohomology on $D$ equals cohomology upstairs, since it also preserves
+injectives as the right adjoint to exact inverse image. The resulting
+first-quadrant spectral sequence has
+\[
+ E_1^{p,q}=H^q(B_p,A)\quad\Longrightarrow\quad H^{p+q}(D,A).
+\]
+Each $B_p$ has finite CW type as a compact smooth manifold, so for
+$A=\Z$ the entries are finitely generated, and they complexify to the
+entries for $A=\C$. Flatness of $\C$ over $\Z$ passes this comparison
+through each page. Only finitely many terms enter each total degree,
+so the finite filtrations on the abutments give both claims. In
+particular no integral alternating projector was used.
+\end{proof}
+
+\subsection{The comparison of forms}\label{sub:comparison}
+
+Write $A^q(Y)$ for smooth complex-valued forms and $A^{u,v}(Y)$ for
+their types. Form the double complexes
+\[
+ K^{p,q}=A^q(D_p)_{\alt},\qquad
+ T^{p,q}=A^{0,q}(D_p)_{\alt}.
+\]
+The horizontal differential is $\delta$ in both. The total
+differentials are $\delta+(-1)^p d$ and $\delta+(-1)^p\bdel$.
+Pullbacks commute with these vertical operators. The sign cancels the
+two cross terms in the square of either differential.
+
+The de Rham and Dolbeault resolutions on each $D_p$ remain resolutions
+after direct image by $\nu_p$ and projection by
+\[
+ \frac{1}{(p+1)!}\sum_{\sigma\in\mathfrak S_{p+1}}
+                  \operatorname{sgn}(\sigma)\sigma^* .
+\]
+Indeed direct image is exact as above and the projection splits over
+$\C$. The resulting sheaves are fine. A cover of $D$ can be lifted to
+ambient open sets, and a smooth partition on a neighborhood of $D$
+pulls back to invariant multipliers with the required supports. By
+\eqref{eq:res} the total complexes of global sections compute
+$H^*(D,\C)$ and $H^*(D,\OO_D)$, respectively. Projection of a form to
+its $(0,q)$ component is a chain map $K\to T$. In degree zero it extends
+the inclusion of locally constant functions into holomorphic functions,
+so the induced map is exactly \eqref{eq:central}.
+
+\begin{proposition}\label{prop:onto}
+The map \eqref{eq:central} is onto in every degree.
+\end{proposition}
+\begin{proof}
+Use the subspaces
+\[
+ U^{p,q}=\overline{H^0(D_p,\Omega^q_{D_p})}_{\alt}\subset K^{p,q}.
+\]
+On a compact K\"ahler manifold the identity
+$\Delta_d=2\Delta_{\bdel}$ and orthogonality of types imply that
+holomorphic $q$-forms are $d$-closed. In fact a $(q,0)$-form is
+$\bdel$-harmonic precisely when holomorphic, since $\bdel^*$ has
+zero target in this bidegree. Conjugation commutes with the real
+Laplacian and gives all harmonic $(0,q)$-forms. Dolbeault Hodge theory
+therefore identifies the conjugates of holomorphic forms with
+$H^q(D_p,\OO_{D_p})$. This identification by taking a cohomology class
+is equivariant, so the same conclusion holds on the alternating parts.
+
+Pullback by a holomorphic face map preserves conjugates of holomorphic
+forms. Thus $U$ is a subcomplex with zero vertical differential, even
+though general harmonic forms need not pull back to harmonic forms.
+The composite $U\to K\to T$ is a quasi-isomorphism in each column.
+Filtering by column and comparing the first pages gives an isomorphism
+on total cohomology, since the filtrations are finite. The induced
+map through $H^*(\Tot K)$ is consequently onto $H^*(\Tot T)$.
+\end{proof}
+
+\subsection{Filtrations and the degree-zero Hodge quotient}
+
+For clarity we identify the mixed Hodge groups behind the preceding
+argument. Give $K$ the filtration $F^u$ by holomorphic degree at least
+$u$ on each stratum. The column index contributes to total degree,
+but does not contribute to holomorphic degree. In particular
+$K/F^1K=T$. The column filtration, denoted by $P^p$ for columns
+$\ge p$, gives
+\begin{equation}\label{eq:weight}
+ E_1^{p,q}=H^q(D_p,\Q)_{\alt},\qquad
+ d_1=\delta,\qquad
+ E_2^{p,q}=\Gr^W_q H^{p+q}(D,\Q).
+\end{equation}
+Here $W$ denotes the weight filtration on ordinary cohomology of $D$,
+with $W_q H^m=P^{m-q} H^m$. There is no Tate twist in this resolution.
+
+We detail why the usual proper simplicial calculation
+\cite[\S\S 8.1--8.2]{Del} applies. The full nerve of the finite
+surjection $\widetilde D\to D$ is a proper smooth simplicial resolution
+in the sense of cohomological descent. The terms are smooth and proper
+and the augmented constant complex was checked above. In algebraic
+language one can take the normalization of the projective model of $D$
+and its fiber products. Analytification gives the same normalization
+and products, with the smooth local descriptions already proved.
+Inside the full cochains, extend alternating cochains by zero on words
+with a repetition. This commutes with $\delta$. If deleting an entry can
+remove all repetitions, the two equal entries occupy positions $i<j$,
+and the two surviving faces differ by $j-i-1$ transpositions. Their
+weighted sum is zero. Alternation on the full cochains is a retraction
+over $\Q$ and $\C$. To check commutation with $\delta$, group the
+permutations by the entry omitted and its position. Moving this entry
+from position $i$ to position $j$ contributes $(-1)^{i+j}$, leaving
+the alternating average on the remaining entries. The extra factor
+from the possible positions cancels the ratio of the two factorials.
+
+These maps preserve columns and types. The inclusion induces the
+identity on cohomology of $D$ by the two augmentations. Thus the
+filtered summand computes the same induced filtrations as the full
+nerve. In Deligne's calculation the first page in \eqref{eq:weight}
+has pure weight $q$, and the first differential is a morphism of pure
+Hodge structures. The second page is therefore pure in each row.
+The subsequent differentials are morphisms of Hodge structures between
+weights $q$ and $q-r+1$ for $r\ge2$, hence vanish. This gives
+\eqref{eq:weight}. For the other filtration, proper smooth simplicial
+Hodge degeneration at $E_1$ passes to the filtered summand. In formulas,
+\[
+ \Gr_F^u H^m(D,\C)
+   \simeq H^{m-u}\!\left(\Tot A^{u,\bullet}(D_\bullet)_{\alt}\right),
+ \qquad
+ \Gr_F^0 H^m(D,\C)\simeq H^m(D,\OO_D),
+\]
+where the total degree on the right is column plus antiholomorphic
+degree and the vertical operator is $\bdel$ with the column sign.
+In the second isomorphism the quotient map is precisely
+\eqref{eq:central}. Proposition~\ref{prop:onto} proves the required
+surjectivity independently of this mixed Hodge description. We use
+neither a limiting Hodge structure nor a Hodge decomposition on $M$.
+
+\section{From a fiber to a neighborhood}
+
+\subsection{Constant coefficients and compactness}
+
+We give the topological argument, including the integral case. The
+inverse image of a sheaf on a closed subset below means restriction of
+sheaves of abelian groups. This distinction will matter for holomorphic
+functions.
+
+\begin{lemma}\label{lem:continuity}
+For $a\in\Delta$ and an abelian group $A$, restriction induces
+\begin{equation}\label{eq:pbc}
+ (R^q\pi_*\underline A_{\XX})_a
+ =\varinjlim_{V\ni a} H^q(\pi^{-1}V,A)
+ \ \xrightarrow{\ \sim\ }\ H^q(X_a,A).
+\end{equation}
+Here $V$ may run through arbitrarily small open discs centered at $a$.
+\end{lemma}
+\begin{proof}
+We prove the compact-fiber case of proper base change
+\cite[\S 20.18]{Stacks}. A neighborhood $U$ of $X_a$ contains
+$\pi^{-1}V$ for some such disc. Otherwise there are points outside $U$
+whose parameters tend to $a$. The preimage of a closed disc about $a$
+inside $\Delta$ is compact, giving a limit point in $X_a$ outside $U$.
+
+For a compact subset $K\subset\XX$ and a sheaf $\FF$ on $\XX$ we first
+show
+\begin{equation}\label{eq:germs}
+ \varinjlim_{U\supset K}\Gamma(U,\FF)
+       \simeq\Gamma(K,\FF|_K).
+\end{equation}
+Equality of germs at each point gives equality on a neighborhood of $K$,
+proving injectivity. A section on $K$ is locally represented by ambient
+sections $u_i$ on finitely many open sets $U_i$. Choose open sets $V_i$
+still covering $K$ with compact closures in $U_i$. For each pair take
+the subset of $\overline V_i\cap\overline V_j$ where the germs of $u_i$
+and $u_j$ disagree. It is closed in that compact intersection since
+equality of germs is open, and it misses $K$. Remove the finite union
+of these compact sets from $\bigcup V_i$. The sections now agree on
+overlaps and glue on the remaining neighborhood. This proves
+\eqref{eq:germs}.
+
+Take an injective resolution $\underline A_{\XX}\to I^\bullet$.
+Every $I^k$ is flabby, and its restriction to $K$ is soft. Indeed a
+section over a closed subset $F\subset K$ extends to an ambient
+neighborhood by \eqref{eq:germs} for the compact set $F$, and hence to
+$\XX$ by flabbiness. Soft sheaves on the compact Hausdorff space $K$
+are acyclic. To recall the argument, in a short exact sequence with
+soft kernel, a global section of the quotient lifts locally. Choose a
+finite closed shrinking of a cover by lifting sets. Glue the lifts on
+successive closed sets by extending their difference on the closed
+overlap through the soft kernel and subtracting it from the next lift.
+The gluing on a finite closed cover is valid for sections, viewed as
+continuous sections of the associated \'etal\'e space. This gives
+surjectivity on global sections. The same argument over each closed
+subset shows that if the middle sheaf is soft, the quotient is soft
+as well. Resolving by injectives, which are flabby and soft on this
+compact space by the same neighborhood argument, now gives acyclicity
+by dimension shifting.
+
+Restriction to $K$ is exact and takes constants to constants. Consequently
+$I^\bullet|_K$ computes the cohomology of $K$. On each open $U$ the
+flabby resolution computes the cohomology of $U$. Filtered colimits
+of abelian groups are exact, so applying \eqref{eq:germs} term by term
+gives
+\[
+ \varinjlim_{U\supset K} H^q(U,A)
+ =H^q\!\left(\varinjlim_{U\supset K}\Gamma(U,I^\bullet)\right)
+ =H^q(K,A).
+\]
+For $K=X_a$ the cofinality just proved gives the second map of
+\eqref{eq:pbc}. Computing the stalk of the cohomology sheaf of
+$\pi_*I^\bullet$ by the same exactness gives the first equality.
+\end{proof}
+
+In particular every integral class on $D$ extends over a small disc, and
+a class restricting to zero becomes zero on a smaller disc. For
+$H^2(D,\Z)$ choose finitely many generators by
+Lemma~\ref{lem:resolution}, extend them, and shrink once to a common
+disc. Their combinations lift every class. One can also lift the
+relations by shrinking again. More precisely, take a finite presentation
+and shrink until each of the finitely many relations in the lifted
+generators vanishes, using injectivity in the direct limit. This gives
+a group section of restriction, including on torsion. We will use only
+surjectivity.
+
+\subsection{Coherence and fiber evaluation}
+
+Put $E^q=R^q\pi_*\OO_{\XX}$. These sheaves are coherent by Grauert's
+proper direct image theorem \cite[\S 6, Hauptsatz I]{Grauert}. The stalk
+description by a direct limit in \eqref{eq:pbc} also holds with
+$\OO_{\XX}$ in the middle term. Restricting that sheaf topologically
+to $X_a$ retains ambient germs. Holomorphic functions on $X_a$ are
+obtained by taking a quotient.
+
+\begin{proposition}\label{prop:base}
+On a sufficiently small disc $E^1,E^2,E^3$ are locally free and the
+canonical evaluations for $q=1,2$ give isomorphisms
+\begin{equation}\label{eq:fiber}
+ E^q(a):=(E^q)_a/(t-a)(E^q)_a
+             \ \xrightarrow{\ \sim\ }\ H^q(X_a,\OO_{X_a}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+At zero the restriction $(E^q)_0\to H^q(D,\OO_D)$ is surjective for
+every $q$. Lift a target class to $H^q(D,\C)$ by
+Proposition~\ref{prop:onto}, then to $H^q(\XX_\epsilon,\C)$ by
+Lemma~\ref{lem:continuity}, and map it into holomorphic cohomology.
+Restriction commutes with these maps because a constant function
+restricts to the same constant in the quotient.
+
+Write $\iota_a\colon X_a\to\XX$ for the inclusion. Multiplication by
+$\pi-a$ is injective on $\OO_{\XX}$ by \eqref{eq:prod} and the
+submersion charts off $D$, since a nonzero germ in a smooth local ring
+is a nonzerodivisor. Thus we have
+\[
+ 0\longrightarrow\OO_{\XX}\xrightarrow{\pi-a}\OO_{\XX}
+ \longrightarrow\iota_{a*}\OO_{X_a}\longrightarrow0 .
+\]
+The last sheaf has higher direct images the skyscrapers at $a$ with
+values $H^q(X_a,\OO_{X_a})$, by exactness of closed direct image.
+Taking the stalk at $a$ in the long exact sequence gives
+\begin{equation}\label{eq:mult}
+\begin{aligned}
+ (E^{q-1})_a &\longrightarrow H^{q-1}(X_a,\OO_{X_a})
+ \longrightarrow (E^q)_a \xrightarrow{t-a} (E^q)_a\\
+ &\longrightarrow H^q(X_a,\OO_{X_a})\longrightarrow
+ (E^{q+1})_a\xrightarrow{t-a}(E^{q+1})_a .
+\end{aligned}
+\end{equation}
+At zero the surjections in degrees $0,1,2$ kill the connecting maps
+into $E^1,E^2,E^3$, respectively. Multiplication by $t$ is therefore
+injective on each of these three stalks. Every nonzero element of
+$\C\{t\}$ is a unit times a power of $t$. The stalks are finite
+torsion-free modules over this discrete valuation ring and hence free.
+Lift each stalk basis to sections. The resulting maps from free sheaves
+have coherent kernels and cokernels with zero stalk at zero, so their
+supports miss a common smaller disc. This proves local freeness there,
+including the possibility of rank zero.
+
+At every $a$ of this disc, multiplication by $t-a$ on $(E^{q+1})_a$
+is injective for $q=1,2$. Exactness of \eqref{eq:mult} now identifies
+the indicated quotient with the entire fiber cohomology. The arrow is
+induced by the structure sheaf quotient, as asserted.
+\end{proof}
+
+\subsection{Classes as sections over the disc}
+
+For $V=\Delta_\epsilon$ the Leray spectral sequence is
+\[
+ H^p(V,E^q|_V)\quad\Longrightarrow\quad
+ H^{p+q}(\XX_\epsilon,\OO_{\XX}).
+\]
+Restriction of a higher direct image to this open set is the higher
+direct image for the restricted map, as is seen on the complexes of
+sections over smaller open sets. The disc is Stein. Coherence and
+Cartan's Theorem B \cite{Cartan} kill every column with $p>0$, so
+there are no higher differentials or filtration extensions left.
+The edge map is the natural isomorphism
+\begin{equation}\label{eq:edge}
+ H^q(\XX_\epsilon,\OO_{\XX})
+      \ \xrightarrow{\ \sim\ }\ \Gamma(V,E^q).
+\end{equation}
+It sends a cohomology class to the section of the associated higher
+direct image sheaf given by its restrictions. Taking the germ at $a$
+and passing to \eqref{eq:fiber} is therefore ordinary restriction to
+$X_a$. This identifies the evaluation of a section coming from integral
+cohomology without making any choice of trivialization.
+
+\section{Constancy of the obstruction}
+
+Choose a disc as in Proposition~\ref{prop:base} on which the integral lifts also exist. Denote the
+map from $H^2(\XX_\epsilon,\Z)$ to $\Gamma(\Delta_\epsilon,E^2)$
+induced by $\ZZ\to\OO_{\XX}$ and \eqref{eq:edge} by $\gamma\mapsto
+s_\gamma$. Let $d=\dim_\C H^2(D,\OO_D)$. Lemma~\ref{lem:resolution}
+and Proposition~\ref{prop:onto} show that the images of integral classes
+span this vector space over $\C$. Select $d$ of these images forming a
+basis and lift the underlying integral classes to
+$\beta_1,\ldots,\beta_d\in H^2(\XX_\epsilon,\Z)$. By
+\eqref{eq:fiber} the sections $s_{\beta_i}$ are a basis at zero.
+Their determinant in a local trivialization is nonzero there. Shrink
+once so they form a holomorphic frame throughout the disc. We call
+this a frame from integral classes. We make no discreteness assertion
+about the image of integral cohomology in a complex vector space.
+
+\begin{lemma}\label{lem:count}
+Under the fixed-manifold hypothesis, for every
+$\alpha\in H^2(\XX_\epsilon,\Z)$ the coefficients in
+\begin{equation}\label{eq:frame}
+ s_\alpha=\sum_{i=1}^d f_i s_{\beta_i}
+\end{equation}
+are constant, provided $\epsilon\le\eta$. In particular
+$s_\alpha(0)=0$ implies $s_\alpha=0$.
+\end{lemma}
+\begin{proof}
+For $d=0$ the sheaf $E^2$ is zero. Otherwise the frame makes
+$f=(f_1,\ldots,f_d)$ holomorphic on the whole disc. Fix the single
+homomorphism
+\[
+ P_M\colon H^2(M,\Z)\longrightarrow H^2(M,\OO_M).
+\]
+For each $a\ne0$ choose an $e_a$ as in Theorem~\ref{thm:main} and write
+$c_a=e_a^*(\alpha|_{X_a})$ and $b_{i,a}=e_a^*(\beta_i|_{X_a})$.
+Functoriality of the coefficient map, \eqref{eq:fiber} and
+\eqref{eq:edge} turn \eqref{eq:frame} into
+\[
+ P_M(c_a)=\sum_{i=1}^d f_i(a)P_M(b_{i,a}).
+\]
+The vectors $P_M(b_{i,a})$ form a complex basis since $e_a$ is a
+biholomorphism. The compact smooth manifold $M$ has finite CW type,
+so $H^2(M,\Z)$ is finitely generated. There are only countably many
+tuples $(c,b_1,\ldots,b_d)$ in its $(d+1)$-fold product. Each tuple
+whose last $d$ images form a basis determines a unique vector of
+coefficients. Thus $f(\Delta_\epsilon^*)$ is countable.
+
+A continuous map from a connected space to a countable subset of
+$\C^d$ is constant. Otherwise the continuous distance from one value
+would take all values in a nontrivial real interval. Apply this to the
+connected punctured disc and then use continuity at $0$. If
+$s_\alpha(0)=0$, the frame at zero forces every constant to vanish.
+\end{proof}
+
+The choices of $e_a$ in this proof may change arbitrarily around a
+loop. In a differentiable local trivialization over the punctured disc,
+restrictions of a total-space class are locally constant by homotopy
+invariance, hence fixed by transport around a loop. No assertion about
+the action on the rest of the cohomology is needed. Even unrelated
+choices of biholomorphisms can only change the tuple within the same
+countable set. Torsion maps to zero in a complex vector space, but we
+keep the full integral class when we use the exponential sequence.
+
+\begin{proposition}\label{prop:line}
+On the disc just chosen every holomorphic line bundle on $D$ is the
+restriction of a holomorphic line bundle on $\XX_\epsilon$.
+\end{proposition}
+\begin{proof}
+For $Y=D$ or $\XX_\epsilon$ we have the natural exact sequence
+\[
+ 0\longrightarrow\underline\Z_Y\longrightarrow\OO_Y
+ \xrightarrow{\ u\mapsto\exp(2\pi\ii u)\ }\OO_Y^*
+ \longrightarrow1 .
+\]
+A unit has a local logarithm by restricting its values to a small disc
+avoiding zero. A holomorphic function taking values in $\Z$ is locally
+constant on these reduced spaces. The relevant part in cohomology is
+\begin{equation}\label{eq:exp}
+ H^1(Y,\OO_Y)\xrightarrow{\exp_*}\Pic(Y)
+ \xrightarrow{c_1}H^2(Y,\Z)\longrightarrow H^2(Y,\OO_Y).
+\end{equation}
+Choose $L_0\in\Pic(D)$ and lift $c_1(L_0)$ integrally to $\alpha$ on
+$\XX_\epsilon$. Exactness of \eqref{eq:exp} on $D$ gives $s_\alpha(0)=0$. By
+Lemma~\ref{lem:count} and the isomorphism \eqref{eq:edge}, the image of
+$\alpha$ vanishes in $H^2(\XX_\epsilon,\OO_{\XX})$. Exactness upstairs
+gives $L'$ with $c_1(L')=\alpha$, including any torsion part of $\alpha$.
+
+The line bundle $L_0\otimes(L'|_D)^{-1}$ has zero integral Chern class,
+so it is $\exp_*(u_0)$ for some $u_0\in H^1(D,\OO_D)$. We may choose
+the original disc small enough that $E^1$ has a frame throughout.
+Lift $u_0$ to a section with constant coordinates in this frame by
+\eqref{eq:fiber}, then to $u\in H^1(\XX_\epsilon,\OO_{\XX})$ by
+\eqref{eq:edge}. Naturality gives
+\[
+ L=L'\otimes\exp_*(u),\qquad L|_D\simeq L_0.
+\]
+All shrinkings used to choose generators and frames were independent
+of $L_0$.
+\end{proof}
+
+\section{A positive metric near the central fiber}
+
+Fix an extension $L$ of $L_0=j^*\OO_{\PP^N}(1)$ from
+Proposition~\ref{prop:line} and fix an isomorphism on $D$. Give $L_0$
+the Fubini--Study metric $h_0$. For a local holomorphic frame $u$ of a
+Hermitian line bundle $(L,h)$ we use the real curvature form
+\[
+ \omega_h=-\ii\ddbar\log h(u,u).
+\]
+A change $u\mapsto gu$ adds $\log|g|^2$ inside the derivative, which
+is pluriharmonic for a holomorphic unit $g$. Thus these closed real
+$(1,1)$-forms agree on overlaps. The form $\omega_h/(2\pi)$ represents
+the real first Chern class.
+
+\subsection{Ambient lifts and the inverse on branches}
+
+Fix $x\in D$ and take coordinates $z$ as in \eqref{eq:prod}. In an
+affine chart $Z_\ell\ne0$ about $j(x)$, the coordinates
+$w_k=Z_k/Z_\ell$ for $k\ne\ell$ restrict to holomorphic functions on
+$D$. Lift them through $\OO_{\XX,x}\to\OO_{D,x}$ and shrink to obtain
+a holomorphic map $J_x$ on a neighborhood $U_x$ into this affine
+chart, with $J_x|_{D\cap U_x}=j$. Conversely, since $j$ is a closed
+embedding, the germs $z_i|_D$ lift through
+$\OO_{\PP^N,j(x)}\to\OO_{D,x}$. Choose common representatives forming
+a holomorphic map $G_x$ to $\C^{n+1}$ and shrink $U_x$ again so that
+\begin{equation}\label{eq:inverse}
+  G_x\circ J_x=z\quad\hbox{on }D\cap U_x .
+\end{equation}
+This uses only the inverse on the embedded subspace. It does not
+presuppose any extension of $j$ as a global map.
+
+The section $Z_\ell$ gives a frame of $L_0$ here. In a local frame of
+$L$ it is a holomorphic unit on $D$. Lift its coefficient to $\XX$ and
+shrink so that the lift is nonvanishing. This gives a frame $u_x$ of
+$L$ restricting to the chosen one. Define a smooth local metric by
+\[
+ h_x(u_x,u_x)=\left(1+\sum_{k\ne\ell}|w_k\circ J_x|^2\right)^{-1}.
+\]
+It restricts to $h_0$ and has curvature $J_x^*\omega_{\rm FS}$.
+Indeed for the weight $\log(1+|w|^2)$ the Levi form on $\xi$ is
+\[
+ \frac{(1+|w|^2)|\xi|^2-|\langle w,\xi\rangle|^2}{(1+|w|^2)^2}
+ \ \ge\ \frac{|\xi|^2}{(1+|w|^2)^2}.
+\]
+
+For $y\in D\cap U_x$ put $V_y=\ker d\pi_y\subset T_y^{1,0}\XX$.
+If there is one branch at $y$, its tangent space is $V_y$. If there
+are at least two, \eqref{eq:prod} gives $d\pi_y=0$ and two distinct
+coordinate hyperplanes already span $T_y^{1,0}\XX$. In either case
+the tangents of the branches through $y$ span $V_y$. Differentiating
+\eqref{eq:inverse} along each branch and using linearity yields
+\[
+ dG_x|_{J_x(y)}\circ dJ_x|_y=dz|_y\quad\hbox{on }V_y .
+\]
+The right side is injective. Thus $dJ_x$ kills no nonzero vector of
+$V_y$, including vectors in the span that are tangent to no individual
+branch. The Levi estimate gives strict positivity on all of $V_y$.
+
+\subsection{Gluing the logarithms}
+
+Choose a finite collection $U_i$ with the preceding data covering $D$.
+On their union $U$ choose smooth nonnegative functions $\rho_i$ forming
+a partition of unity with $\operatorname{supp}_U\rho_i\subset U_i$.
+For any holomorphic frame $u$ over an open subset of $U$ set
+\[
+ \phi_i=-\log h_i(u,u),\qquad
+ \phi=\sum_i\rho_i\phi_i,\qquad h(u,u)=e^{-\phi}.
+\]
+The summands extend smoothly by zero off their supports. Under
+$u\mapsto gu$ every $\phi_i$ changes by $-\log|g|^2$, hence so does
+$\phi$. This defines a smooth metric on $L|_U$. Its restriction is
+$h_0$ because the local metrics agree there.
+
+Fix $y\in D$. Discard terms whose supports miss $y$ by shrinking the
+neighborhood and choose a reference index $k$ with $\rho_k(y)>0$.
+The remaining metrics are all defined near $y$. Write
+$\psi_i=\phi_i-\phi_k$, so that $\phi=\phi_k+\sum_i\rho_i\psi_i$.
+The real functions $\psi_i$ vanish on $D$. Their differentials kill
+the real tangent of each local branch, hence its span. Consequently
+for $\xi\in V_y$,
+\[
+ \psi_i(y)=0,\qquad
+ (\partial\psi_i)_y(\xi)=(\bdel\psi_i)_y(\bar\xi)=0 .
+\]
+The product rule gives
+\[
+ \ddbar(\rho_i\psi_i)=
+ \rho_i\ddbar\psi_i+\partial\rho_i\wedge\bdel\psi_i
+ +\partial\psi_i\wedge\bdel\rho_i+\psi_i\ddbar\rho_i .
+\]
+The last three terms vanish on $(\xi,\bar\xi)$ at $y$. Thus the Levi
+form of $\phi$ on $V_y$ is precisely the weighted sum of the Levi forms
+of the $\phi_i$. Each is strictly positive on nonzero vectors and the
+weights sum to one. No vanishing of the mixed second derivatives of the
+$\psi_i$ has been assumed.
+
+\subsection{A uniform estimate}
+
+Let $I$ be the complex structure on the real tangent bundle and take
+an auxiliary smooth Hermitian norm $|\cdot|$. Under the identification
+$\xi=(v-\ii Iv)/2$, the value $\omega_h(v,Iv)$ is twice the Levi
+form of $\phi$ on $\xi$. Choose $0<r<\epsilon$ with
+$\pi^{-1}(\overline\Delta_r)\subset U$, by properness. The set
+\[
+ S_r=\{(y,v)\mid y\in\pi^{-1}(\overline\Delta_r),\
+             v\in T_y\XX,\ |v|=1,\ d\pi_y(v)=0\}
+\]
+is closed in a compact unit sphere bundle. In particular compactness
+does not require constant rank of the vertical kernel. For $n>0$ the
+continuous function $F(y,v)=\omega_h(v,Iv)$ has a strictly positive
+minimum $m$ on the nonempty closed subset over $D$. The compact subset
+of $S_r$ where $F\le m/2$ has compact image in the disc missing $0$.
+A smaller disc avoids that image. Homogeneity now gives
+\begin{equation}\label{eq:bound}
+ \omega_h(v,Iv)\ge (m/2)|v|^2
+       \qquad\text{whenever }d\pi_y(v)=0
+\end{equation}
+throughout its preimage.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+For any nonzero parameter in this last disc,
+$e_a^*(\omega_h|_{X_a})$ is a smooth real closed $(1,1)$-form on
+$M$, positive by \eqref{eq:bound}. It is the curvature of the pullback
+line bundle, so Kodaira's embedding theorem \cite{Kod} gives projectivity.
+For a disconnected compact manifold apply the theorem on each of its
+finitely many components and embed them in disjoint projective linear
+subspaces. If $n=0$, the map is locally a submersion everywhere,
+the vertical tangent is zero and positivity is vacuous. A finite set
+is projective and its zero two-form is K\"ahler in dimension zero.
+The extension assertion was proved in Proposition~\ref{prop:line}.
+\end{proof}
+
+\section{Scope and examples}
+
+The argument of Lemma~\ref{lem:count} still works for countably many
+biholomorphism types on the punctured disc. Take one representative
+per type and the countable union of the corresponding coordinate sets.
+Also, when $H^2(D,\OO_D)=0$, the frame has rank zero. In this case
+the extension and metric arguments require no isotriviality at all.
+With a varying complex structure and positive rank, a differentiable
+identification of the fibers alone would leave the target map $P_M$
+variable. The proof then gives no countability assertion.
+
+\subsection*{What can fail when the fibers vary}
+Even with a smooth projective central fiber, a prescribed ample line
+bundle need not extend. Consider the two-dimensional complex tori
+\[
+ Y_t=\C^2/(\Z^2+\Omega_t\Z^2),\qquad
+ \Omega_t=\begin{pmatrix}\ii&t\\0&\ii\end{pmatrix}.
+\]
+For small $t$ the imaginary part of $\Omega_t$ is invertible. The
+translations by $m+\Omega_t n$ for $(m,n)\in\Z^2\times\Z^2$ on
+$\C^2\times\Delta$ are holomorphic, and the real coordinates
+$z=x+\Omega_t y$ identify the action smoothly with ordinary integer
+translations in $(x,y)$. The quotient is a proper holomorphic submersion
+with a differentiable product marking. At zero the product of the two
+degree-one polarizations on the elliptic factors has class
+\[
+ c=dx_1\wedge dy_1+dx_2\wedge dy_2.
+\]
+Any extension would restrict to this same class in the product marking.
+On the fiber $Y_t$, however,
+\[
+ \int_{Y_t}c\wedge dz_1\wedge dz_2=-t
+\]
+in the orientation $dx_1\wedge dy_1\wedge dx_2\wedge dy_2$, by expansion
+of $dz_1=dx_1+\ii\,dy_1+t\,dy_2$ and $dz_2=dx_2+\ii\,dy_2$.
+A Chern curvature representative of type $(1,1)$ would give zero by
+bidegree. Hence this bundle cannot extend, although every $Y_t$ has a
+flat K\"ahler metric. This example only tests the line bundle assertion.
+
+\subsection*{Classical non-K\"ahler manifolds}
+For the standard Hopf manifold of dimension at least two, the first
+Betti number is one, whereas compact K\"ahler manifolds have even
+first Betti number. On the Iwasawa manifold the invariant holomorphic
+coframe includes $dz_3-z_1\,dz_2$ with derivative
+$-dz_1\wedge dz_2\ne0$, impossible on a compact K\"ahler manifold by
+the Hodge argument in Section~\ref{sub:comparison}. Neither manifold
+can therefore occur as the common smooth fiber under the hypotheses.
+In Hironaka's deformation \cite{Hir} the exceptional non-K\"ahler
+member occurs at the special parameter. Jason Starr's comment on
+\cite{MO} suggests instead modifying a constant family with such a
+Moishezon member by a blow-up over zero. Making the strict transform
+projective leaves a further requirement. One polarization must exist
+on the whole special fiber, including the exceptional pieces, with
+matching restrictions on their intersections. If the modification has
+the required semistable local form, Theorem~\ref{thm:main} rules out
+that simultaneous projectivity for a non-K\"ahler common fiber.
+
+\section*{Disclosure of AI Assistance and Verification Scope}
+\phantomsection
+\addcontentsline{toc}{section}{Disclosure of AI Assistance and Verification Scope}
+OpenAI Codex and Google Antigravity assisted in the preparation of this
+work. The argument is a mathematical proof in prose. There is no Lean 4
+formalization of the proof. Finite checks of signs and checks of the
+document build do not verify the geometric argument. The human author
+takes full responsibility for the mathematical claims, attribution and
+final text.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{.45em}
+
+\bibitem{MO}
+Basics, \emph{Is a small semistable smoothing of a projective normal
+crossing variety always K\"ahler?}
+\href{https://mathoverflow.net/questions/497162}{MathOverflow, question 497162},
+3 July 2025, with a comment by Jason Starr, 4 July 2025.
+
+\bibitem{Cartan}
+H. Cartan, \emph{Faisceaux analytiques sur les vari\'et\'es de Stein},
+\href{https://www.numdam.org/item/SHC_1951-1952__4__A18_0/}{S\'eminaire
+Henri Cartan \textbf{4} (1951--1952)}, expos\'e 18, 1--10.
+
+\bibitem{Del}
+P. Deligne, \emph{Th\'eorie de Hodge III}, Publ. Math. Inst. Hautes
+\'Etudes Sci. \textbf{44} (1974), 5--77. \doi{10.1007/BF02685881}.
+
+\bibitem{DB}
+P. Du Bois, \emph{Complexe de de Rham filtr\'e d'une vari\'et\'e
+singuli\`ere}, Bull. Soc. Math. France \textbf{109} (1981), 41--81.
+\doi{10.24033/bsmf.1932}.
+
+\bibitem{FFR}
+S. Felten, M. Filip and H. Ruddat, \emph{Smoothing toroidal crossing
+spaces}, Forum Math. Pi \textbf{9} (2021), e7. \doi{10.1017/fmp.2021.8}.
+
+\bibitem{Fr}
+R. Friedman, \emph{Global smoothings of varieties with normal crossings},
+Ann. of Math. (2) \textbf{118} (1983), 75--114. \doi{10.2307/2006955}.
+
+\bibitem{Grauert}
+H. Grauert, \emph{Ein Theorem der analytischen Garbentheorie und die
+Modulr\"aume komplexer Strukturen}, Publ. Math. Inst. Hautes \'Etudes
+Sci. \textbf{5} (1960), 5--64. \doi{10.1007/BF02684746}.
+
+\bibitem{HS}
+K. Hashimoto and T. Sano, \emph{Examples of non-K\"ahler Calabi--Yau
+$3$-folds with arbitrarily large $b_2$}, Geom. Topol. \textbf{27}
+(2023), 131--152. \doi{10.2140/gt.2023.27.131}.
+
+\bibitem{Hir}
+H. Hironaka, \emph{An example of a non-K\"ahlerian complex-analytic
+deformation of K\"ahlerian complex structures}, Ann. of Math. (2)
+\textbf{75} (1962), 190--208. \doi{10.2307/1970426}.
+
+\bibitem{KN}
+Y. Kawamata and Y. Namikawa, \emph{Logarithmic deformations of normal
+crossing varieties and smoothing of degenerate Calabi--Yau varieties},
+Invent. Math. \textbf{118} (1994), 395--409. \doi{10.1007/BF01231538}.
+
+\bibitem{Kod}
+K. Kodaira, \emph{On K\"ahler varieties of restricted type}, Proc. Natl.
+Acad. Sci. USA \textbf{40} (1954), 313--316. \doi{10.1073/pnas.40.5.313}.
+
+\bibitem{KS}
+K. Kodaira and D. C. Spencer, \emph{On deformations of complex analytic
+structures, III. Stability theorems for complex structures}, Ann. of Math.
+(2) \textbf{71} (1960), 43--76. \doi{10.2307/1969879}.
+
+\bibitem{Kol}
+J. Koll\'ar, \emph{Seshadri's criterion and openness of projectivity},
+\arxiv{2105.06242v2} (2021).
+
+\bibitem{RT}
+S. Rao and I.-H. Tsai, \emph{Deformation limit and bimeromorphic
+embedding of Moishezon manifolds}, \arxiv{1901.10627v3} (2020).
+
+\bibitem{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project}, Cohomology of
+Sheaves, \href{https://stacks.math.columbia.edu/tag/09V4}{Proper base
+change in topology, Tag 09V4}.
+
+\end{thebibliography}
+\end{document}

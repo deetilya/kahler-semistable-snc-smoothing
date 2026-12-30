@@ -1,0 +1,15 @@
+PASS simplex contraction and differential through 6 vertices (13692 contractions)
+PASS repeated-word signs and alternating projection (363 words)
+PASS all binary zero-exponent patterns through 6 local branches
+PASS ASCII (0 non-ASCII bytes), 15 cited entries, 21 used labels
+Source SHA-256 c6030b070fa901553073f327d44e725b6cc01adc2a7133aa42168b2a0b6ad956
+Tectonic 0.17.0 | SOURCE_DATE_EPOCH=1798588800
+PASS 12 pages, PDF metadata, text, links, bounds and clean TeX log
+PDF SHA-256 c51c7d63aee765397b60d66074d7d66e6361503b47865ac89f2cf3fcb897abd4
+PASS tar.gz single root source, fixed bytes, fresh extraction, identical PDF
+tar.gz SHA-256 4f138a8b8df0995672f505dba8347ea673123e4cd5410aa161db0e538e04c8eb
+PASS zip single root source, fixed bytes, fresh extraction, identical PDF
+zip SHA-256 a4725b43af42f9c598519d2dda0fefae349ca541f09f84b585b01c3e4dda28b2
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+PASS pdfLaTeX compatibility, three passes, 12 pages, clean final log
+Finite and build checks only. No formal verification of the proof.
